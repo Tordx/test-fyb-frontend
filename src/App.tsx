@@ -1,26 +1,57 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import { Routes, Route } from 'react-router-dom'
+import { AuthProvider } from './auth/auth-context'
+import ProtectedRoute from './auth/protected-route'
+import Login from './pages/user/login'
+import Register from './pages/user/register'
+import Products from './pages/products'
+import PublicRoute from './auth/public-route'
+import ProductDetail from './pages/products/details'
 
-function App() {
+export default function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+    <AuthProvider>
+      <Routes>
+        <Route
+          path="/login"
+          element={
+            <PublicRoute>
+              <Login />
+            </PublicRoute>
+          }
+        />
+        <Route
+          path="/register"
+          element={
+            <PublicRoute>
+              <Register />
+            </PublicRoute>
+          }
+        />
+        <Route
+          path="/products"
+          element={
+            <ProtectedRoute>
+              <Products />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+  path="/products/:id"
+  element={
+    <ProtectedRoute>
+      <ProductDetail />
+    </ProtectedRoute>
+  }
+/>
+        <Route
+          path="*"
+          element={
+            <ProtectedRoute>
+              <Products />
+            </ProtectedRoute>
+          }
+        />
+      </Routes>
+    </AuthProvider>
+  )
 }
-
-export default App;
